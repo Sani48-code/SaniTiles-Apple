@@ -24,7 +24,7 @@ const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/all-tiles", label: "All Tiles" },
   { href: "/my-profile", label: "My Profile" },
-] as const;
+];
 
 function TileLogoIcon() {
   return (
@@ -44,7 +44,7 @@ export default function Navbar() {
   const user = session?.user;
 
   const initials = user?.name
-    ? user.name.split(" ").map((n: string) => n[0]).join("").toUpperCase().slice(0, 2)
+    ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
     : "?";
 
   async function handleSignOut() {
@@ -68,7 +68,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        {/* ── CENTER: Nav links (desktop) — plain Links, no NavigationMenu ── */}
+        {/* ── CENTER: Nav links (desktop) ── */}
         <nav className="hidden md:flex items-center gap-1">
           {NAV_LINKS.map(({ href, label }, index) => {
             const isActive =

@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer";
 
 const AUTH_ROUTES = ["/login", "/register"];
 
-export default function ConditionalLayout({ children }: { children: React.ReactNode }) {
+export default function ConditionalLayout({ children }) {
   const pathname = usePathname();
   const isAuthRoute = AUTH_ROUTES.includes(pathname);
 
