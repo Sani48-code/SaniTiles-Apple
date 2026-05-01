@@ -1,84 +1,90 @@
-# SaniTiles — Your Space. Your Style.
+# 🪨 SaniTiles
+### Your Space. Your Style.
 
-## Overview
+> A premium tile gallery web application where users can explore, search, and discover curated ceramic, porcelain, marble, and stone tiles.
 
-Premium tile gallery web application built with Next.js 16 App Router. Browse, search, and discover curated ceramic, porcelain, marble, and stone tiles with email and Google OAuth authentication, protected routes, and a fully responsive UI.
-
----
-
-## Live URL
-
-[deployed url here]
+![SaniTiles Banner](https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&h=400&fit=crop)
 
 ---
 
-## Key Features
+## 🌐 Live URL
 
-- Home page with animated hero (Framer Motion), scrolling marquee, and featured tiles
-- Browse and search/filter tiles by name, material, category, and in-stock status
-- Tile detail page with sticky image column and product information
-- Email + password authentication and Google OAuth via BetterAuth
-- User profile page with sidebar navigation and inline update form
-- Protected routes — `/tile/[id]`, `/my-profile`, `/update-profile` require login
-- Full-screen split-panel login and register pages
-- Loading skeleton screens on all data pages
-- Custom 404 not-found page with decorative tile grid background
-- Fully responsive — mobile, tablet, and desktop
+### 🔗 [https://sani-tiles-apple.vercel.app](https://sani-tiles-apple.vercel.app)
 
 ---
 
-## Tech Stack
+## ✨ Key Features
 
-| Technology | Version | Purpose |
-|---|---|---|
-| Next.js (App Router) | 16.2.4 | Framework |
-| TypeScript | ^5 | Type safety |
-| Tailwind CSS | ^4 | Styling |
-| shadcn/ui (base-nova) | ^4.6.0 | UI components |
-| BetterAuth | ^1.6.9 | Authentication |
-| MongoDB | via `mongodb` driver | Database |
-| Framer Motion | ^12.38.0 | Animations |
-| React Hook Form | ^7.74.0 | Form handling |
-| Sonner | ^2.0.7 | Toast notifications |
-| Lucide React | ^1.14.0 | Icons |
+- 🏠 **Hero Banner** — "Discover Your Perfect Aesthetic" with Browse Now button
+- 📢 **Marquee Ticker** — Scrolling new arrivals and announcements
+- 🎠 **SwiperJS Carousel** — Featured tiles with smooth sliding animation
+- 🔍 **Search & Filter** — Search tiles by name, filter by category
+- 🖼️ **Tile Gallery** — 20+ premium tiles with high-res images
+- 🔐 **Authentication** — Email/password + Google OAuth via BetterAuth
+- 👤 **User Profile** — View and update name & profile photo
+- 🔒 **Protected Routes** — Private pages for authenticated users only
+- 💾 **Wishlist** — Save favorite tiles to local wishlist
+- 📤 **Share** — Share tile links via Web Share API or clipboard
+- 💀 **Loading Skeletons** — Smooth loading experience on all pages
+- 🚫 **Custom 404** — Beautiful not-found page
+- 📱 **Fully Responsive** — Mobile, tablet, and desktop
 
 ---
 
-## NPM Packages
+## 🖥️ Pages
+
+| Page | Route | Access |
+|------|-------|--------|
+| Home | `/` | Public |
+| All Tiles Gallery | `/all-tiles` | Public |
+| Login | `/login` | Public |
+| Register | `/register` | Public |
+| Tile Detail | `/tile/[id]` | 🔒 Private |
+| My Profile | `/my-profile` | 🔒 Private |
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|-----------|---------|
+| **Next.js 14** (App Router) | Framework |
+| **JavaScript** (ES6+) | Language |
+| **Tailwind CSS v4** | Styling |
+| **shadcn/ui** | UI Components |
+| **BetterAuth** | Authentication |
+| **MongoDB Atlas** | Database |
+| **SwiperJS** | Tile Carousel |
+| **Framer Motion** | Animations |
+| **React Hook Form** | Form Handling |
+| **React Hot Toast** | Notifications |
+| **Lucide React** | Icons |
+
+---
+
+## 📦 NPM Packages Used
 
 ```json
-{
-  "next": "16.2.4",
-  "react": "19.2.4",
-  "react-dom": "19.2.4",
-  "typescript": "^5",
-  "tailwindcss": "^4",
-  "@base-ui/react": "^1.4.1",
-  "shadcn": "^4.6.0",
-  "better-auth": "^1.6.9",
-  "framer-motion": "^12.38.0",
-  "react-hook-form": "^7.74.0",
-  "sonner": "^2.0.7",
-  "lucide-react": "^1.14.0",
-  "class-variance-authority": "^0.7.1",
-  "clsx": "^2.1.1",
-  "tailwind-merge": "^3.5.0",
-  "tw-animate-css": "^1.4.0",
-  "next-themes": "^0.4.6",
-  "embla-carousel-react": "^8.6.0"
-}
+"better-auth": "^1.x.x",
+"mongoose": "^8.x.x",
+"swiper": "^11.x.x",
+"framer-motion": "^11.x.x",
+"react-hook-form": "^7.x.x",
+"react-hot-toast": "^2.x.x",
+"lucide-react": "^0.4x.x",
+"react-icons": "^5.x.x",
+"embla-carousel-react": "^8.x.x"
 ```
 
 ---
 
-## Environment Variables
+## 🔐 Environment Variables
 
-Create a `.env.local` file in the root:
+Create a `.env.local` file in the root directory:
 
 ```env
 MONGODB_URI=your_mongodb_connection_string
-BETTER_AUTH_SECRET=your_32_character_random_secret
-BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=your_32_character_secret
 NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
 GOOGLE_CLIENT_ID=your_google_oauth_client_id
 GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
@@ -86,12 +92,12 @@ GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
 
 ---
 
-## Run Locally
+## 🚀 Run Locally
 
 **1. Clone the repository**
 ```bash
-git clone https://github.com/yourusername/sanitiles.git
-cd sanitiles
+git clone https://github.com/Sani48-code/SaniTiles-Apple.git
+cd SaniTiles-Apple
 ```
 
 **2. Install dependencies**
@@ -101,11 +107,11 @@ npm install
 
 **3. Set up environment variables**
 ```bash
-# Copy the example and fill in your values
-cp .env.local.example .env.local
+cp .env.example .env.local
+# Fill in your actual values
 ```
 
-**4. Start the development server**
+**4. Run the development server**
 ```bash
 npm run dev
 ```
@@ -117,77 +123,12 @@ http://localhost:3000
 
 ---
 
-## Pages & Routes
 
-| Route | Access | Description |
-|---|---|---|
-| `/` | Public | Home — hero, marquee, featured tiles |
-| `/all-tiles` | Public | Browse + search + filter gallery |
-| `/login` | Public | Split-screen email/Google sign-in |
-| `/register` | Public | Split-screen registration form |
-| `/tile/[id]` | **Protected** | Sticky two-column tile detail |
-| `/my-profile` | **Protected** | Profile sidebar + update form |
+## 👨‍💻 Author
+
+**Sani**
+- GitHub: [@Sani48-code](https://github.com/Sani48-code)
 
 ---
 
-## Project Structure
-
-```
-sanitiles/
-├── app/
-│   ├── page.tsx                   # Home page
-│   ├── layout.tsx                 # Root layout
-│   ├── loading.tsx                # Global loading spinner
-│   ├── not-found.tsx              # 404 page
-│   ├── all-tiles/
-│   │   ├── page.tsx               # Client-side gallery + filters
-│   │   └── loading.tsx            # Skeleton loading
-│   ├── tile/[id]/
-│   │   ├── page.tsx               # Tile detail (server, protected)
-│   │   └── loading.tsx            # Skeleton loading
-│   ├── login/page.tsx             # Split-screen login
-│   ├── register/page.tsx          # Split-screen register
-│   ├── my-profile/page.tsx        # Profile + update (protected)
-│   └── api/
-│       ├── tiles/route.ts         # GET /api/tiles
-│       ├── tiles/[id]/route.ts    # GET /api/tiles/:id
-│       └── auth/[...all]/route.ts # BetterAuth handler
-├── components/
-│   ├── layout/
-│   │   ├── Navbar.tsx
-│   │   ├── Footer.tsx
-│   │   └── ConditionalLayout.tsx
-│   ├── home/
-│   │   ├── HeroBanner.tsx
-│   │   ├── MarqueeTicker.tsx
-│   │   └── FeaturedTiles.tsx
-│   ├── tiles/
-│   │   ├── TileCard.tsx
-│   │   ├── TileSkeletonCard.tsx
-│   │   ├── TileGrid.tsx
-│   │   ├── TileSwiper.tsx
-│   │   └── TileImageGallery.tsx
-│   └── auth/
-│       ├── LoginForm.tsx
-│       ├── RegisterForm.tsx
-│       └── GoogleSignInButton.tsx
-├── lib/
-│   ├── api.ts                     # Fetch helpers
-│   ├── auth.ts                    # BetterAuth server config
-│   ├── auth-client.ts             # BetterAuth client
-│   ├── tiles-data.ts              # Static mock data (12 tiles)
-│   └── utils.ts                   # cn() helper
-├── types/
-│   └── tile.ts                    # Tile interface
-├── proxy.ts                       # Route protection (Next.js 16)
-├── next.config.ts                 # Image remote patterns
-└── app/globals.css                # SaniTiles design tokens
-```
-
----
-
-## Author
-
-Sani
-
-> Built as part of a full-stack web development assignment using Next.js 16 App Router.
+> Built with ❤️ as part of a Next.js web development assignment.
