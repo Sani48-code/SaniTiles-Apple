@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -8,20 +7,16 @@ import { getTileById, getTilesByCategory } from "@/lib/tiles-data";
 import TileImageGallery from "@/components/tiles/TileImageGallery";
 import TileDetailActions from "@/components/tiles/TileDetailActions";
 
-interface TilePageProps {
-  params: Promise<{ id: string }>;
-}
-
-export async function generateMetadata({ params }: TilePageProps): Promise<Metadata> {
+export async function generateMetadata({ params }) {
   const { id } = await params;
   const tile = getTileById(id);
   if (!tile) return { title: "Tile Not Found" };
   return { title: tile.title, description: tile.description };
 }
 
-const TAG_COLORS = ["default", "secondary", "outline"] as const;
+const TAG_COLORS = ["default", "secondary", "outline"];
 
-export default async function TilePage({ params }: TilePageProps) {
+export default async function TilePage({ params }) {
   const { id } = await params;
   const tile = getTileById(id);
   if (!tile) notFound();
