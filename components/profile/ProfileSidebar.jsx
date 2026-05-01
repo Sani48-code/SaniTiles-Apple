@@ -5,20 +5,12 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 
-interface ProfileSidebarProps {
-  user?: {
-    name: string;
-    email: string;
-    avatar?: string;
-  };
-}
-
 const navItems = [
   { href: "/my-profile", label: "My Profile", icon: User },
   { href: "/update-profile", label: "Edit Profile", icon: Settings },
 ];
 
-export default function ProfileSidebar({ user }: ProfileSidebarProps) {
+export default function ProfileSidebar({ user }) {
   const initials = user?.name
     ? user.name
         .split(" ")

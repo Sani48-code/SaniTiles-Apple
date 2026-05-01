@@ -6,16 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
-interface UpdateInfoFormProps {
-  initialData?: {
-    name: string;
-    email: string;
-    phone?: string;
-    address?: string;
-  };
-}
-
-export default function UpdateInfoForm({ initialData }: UpdateInfoFormProps) {
+export default function UpdateInfoForm({ initialData }) {
   const [loading, setLoading] = useState(false);
   const [form, setForm] = useState({
     name: initialData?.name || "",
@@ -24,7 +15,7 @@ export default function UpdateInfoForm({ initialData }: UpdateInfoFormProps) {
     address: initialData?.address || "",
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
@@ -45,12 +36,7 @@ export default function UpdateInfoForm({ initialData }: UpdateInfoFormProps) {
     }
   };
 
-  const field = (
-    id: keyof typeof form,
-    label: string,
-    type = "text",
-    placeholder = ""
-  ) => (
+  const field = (id, label, type = "text", placeholder = "") => (
     <div>
       <label
         htmlFor={id}

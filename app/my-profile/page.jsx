@@ -12,21 +12,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 
-type Tab = "info" | "update";
-
-interface UpdateFields {
-  name: string;
-  image: string;
-}
-
 export default function MyProfilePage() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
-  const [activeTab, setActiveTab] = useState<Tab>("info");
+  const [activeTab, setActiveTab] = useState("info");
 
   const initials = user?.name
-    ? user.name.split(" ").map((n: string) => n[0]).join("").toUpperCase().slice(0, 2)
+    ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
     : "?";
 
   async function handleSignOut() {
@@ -39,11 +32,11 @@ export default function MyProfilePage() {
     handleSubmit,
     formState: { isSubmitting },
     reset,
-  } = useForm<UpdateFields>({
+  } = useForm({
     values: { name: user?.name ?? "", image: user?.image ?? "" },
   });
 
-  async function onUpdate(data: UpdateFields) {
+  async function onUpdate(data) {
     const { error } = await authClient.updateUser({
       name: data.name,
       image: data.image || undefined,
@@ -66,7 +59,7 @@ export default function MyProfilePage() {
     );
   }
 
-  const MENU: Array<{ id: Tab; label: string; icon: React.ReactNode }> = [
+  const MENU = [
     { id: "info", label: "Profile Info", icon: <User className="h-4 w-4" /> },
     { id: "update", label: "Update Info", icon: <Settings className="h-4 w-4" /> },
   ];
@@ -156,7 +149,7 @@ export default function MyProfilePage() {
                 ["Display Name", user?.name ?? "—"],
                 ["Email", user?.email ?? "—"],
               ].map(([label, value]) => (
-                <div key={label as string}>
+                <div key={label}>
                   <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-1">
                     {label}
                   </dt>
