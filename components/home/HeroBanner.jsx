@@ -8,10 +8,10 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getFeaturedTiles } from "@/lib/tiles-data";
 
-const fadeUp = (delay: number) => ({
+const fadeUp = (delay) => ({
   initial: { opacity: 0, y: 32 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, ease: "easeOut" as const, delay },
+  transition: { duration: 0.6, ease: "easeOut", delay },
 });
 
 const STATS = [
