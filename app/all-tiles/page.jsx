@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import TileCard from "@/components/tiles/TileCard";
 import TileSkeletonCard from "@/components/tiles/TileSkeletonCard";
 import { tilesData } from "@/lib/tiles-data";
-import { Tile } from "@/types/tile";
 
 const CATEGORIES = [
   { value: "all", label: "All" },
@@ -16,15 +15,13 @@ const CATEGORIES = [
   { value: "marble", label: "Marble" },
   { value: "stone", label: "Stone" },
   { value: "in-stock", label: "In Stock" },
-] as const;
-
-type CategoryValue = (typeof CATEGORIES)[number]["value"];
+];
 
 export default function AllTilesPage() {
-  const [tiles, setTiles] = useState<Tile[]>([]);
+  const [tiles, setTiles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState<CategoryValue>("all");
+  const [activeCategory, setActiveCategory] = useState("all");
 
   useEffect(() => {
     setTiles(tilesData);
