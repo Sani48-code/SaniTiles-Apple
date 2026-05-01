@@ -1,7 +1,6 @@
-import { NextRequest } from "next/server";
 import { tilesData } from "@/lib/tiles-data";
 
-export async function GET(request: NextRequest) {
+export async function GET(request) {
   const { searchParams } = new URL(request.url);
   const category = searchParams.get("category");
   const search = searchParams.get("search")?.toLowerCase();

@@ -1,9 +1,6 @@
 import { getTileById } from "@/lib/tiles-data";
 
-export async function GET(
-  _req: Request,
-  ctx: RouteContext<"/api/tiles/[id]">
-) {
+export async function GET(_req, ctx) {
   const { id } = await ctx.params;
   const tile = getTileById(id);
 
