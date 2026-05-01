@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 const protectedRoutes = ["/my-profile", "/update-profile", "/tile"];
 const authRoutes = ["/login", "/register"];
 
-export function proxy(request: NextRequest) {
+export function proxy(request) {
   const { pathname } = request.nextUrl;
 
   const sessionCookie =

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"g:\\\\Personal Learning and projects FullStack\\\\FrontEnd\\\\Next.js\\\\Assingment 8\\\\sanitiles\" -Recurse -Force)",
+      "Bash(Select-Object FullName, PSIsContainer)",
+      "Bash(ConvertTo-Json -Depth 10)",
+      "Bash(npm run *)",
+      "Bash(kill %1)",
+      "Bash(wait)",
+      "Bash(Get-ChildItem -Recurse -Filter \"*.jsx\" \"g:\\\\Personal Learning and projects FullStack\\\\FrontEnd\\\\Next.js\\\\Assingment 8\\\\sanitiles\\\\components\")",
+      "Bash(Select-Object FullName)"
+    ]
+  }
+}

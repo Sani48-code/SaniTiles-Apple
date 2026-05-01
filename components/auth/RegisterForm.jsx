@@ -10,14 +10,6 @@ import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 
-interface RegisterFields {
-  name: string;
-  email: string;
-  image?: string;
-  password: string;
-  confirmPassword: string;
-}
-
 export default function RegisterForm() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
@@ -27,11 +19,11 @@ export default function RegisterForm() {
     handleSubmit,
     watch,
     formState: { errors, isSubmitting },
-  } = useForm<RegisterFields>();
+  } = useForm();
 
   const passwordValue = watch("password");
 
-  async function onSubmit(data: RegisterFields) {
+  async function onSubmit(data) {
     const { error } = await authClient.signUp.email({
       name: data.name,
       email: data.email,

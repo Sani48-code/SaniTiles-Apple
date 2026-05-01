@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
 import ProfileSidebar from "@/components/profile/ProfileSidebar";
 import UpdateInfoForm from "@/components/profile/UpdateInfoForm";
 import { Separator } from "@/components/ui/separator";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "Update Profile",
   description: "Update your SaniTiles account information.",
 };

@@ -10,11 +10,6 @@ import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 
-interface LoginFields {
-  email: string;
-  password: string;
-}
-
 export default function LoginForm() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
@@ -23,9 +18,9 @@ export default function LoginForm() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<LoginFields>();
+  } = useForm();
 
-  async function onSubmit(data: LoginFields) {
+  async function onSubmit(data) {
     const { error } = await authClient.signIn.email({
       email: data.email,
       password: data.password,
