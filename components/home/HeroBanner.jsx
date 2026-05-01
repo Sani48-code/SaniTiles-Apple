@@ -54,8 +54,7 @@ export default function HeroBanner() {
             className="font-bold text-white leading-[1.1] mb-6"
             style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)" }}
           >
-            Transform Your Space with{" "}
-            <span className="text-primary">SaniTiles</span>
+            Discover Your Perfect Aesthetic
           </motion.h1>
 
           {/* Subtext */}
@@ -76,7 +75,7 @@ export default function HeroBanner() {
                 "bg-primary hover:bg-primary/90 text-primary-foreground text-base px-8 h-12"
               )}
             >
-              Explore Collection
+              Browse Now
               <ArrowRight size={20} className="ml-2" />
             </Link>
             <Link
