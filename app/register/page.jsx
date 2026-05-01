@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -6,7 +5,7 @@ import { cn } from "@/lib/utils";
 import RegisterForm from "@/components/auth/RegisterForm";
 import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
 
-export const metadata: Metadata = {
+export const metadata = {
   title: "Register",
   description: "Create your SaniTiles account.",
 };
