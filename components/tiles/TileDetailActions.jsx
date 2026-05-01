@@ -7,23 +7,17 @@ import { Heart, Share2, Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useSession } from "@/lib/auth-client";
-import type { Tile } from "@/types/tile";
 
 const WISHLIST_KEY = "sanitiles-wishlist";
 
-interface TileDetailActionsProps {
-  tile: Tile;
-  similarTiles: Tile[];
-}
-
-export default function TileDetailActions({ tile, similarTiles }: TileDetailActionsProps) {
+export default function TileDetailActions({ tile, similarTiles }) {
   const { data: session } = useSession();
   const [inWishlist, setInWishlist] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [shareCopied, setShareCopied] = useState(false);
 
   useEffect(() => {
-    const stored = JSON.parse(localStorage.getItem(WISHLIST_KEY) ?? "[]") as string[];
+    const stored = JSON.parse(localStorage.getItem(WISHLIST_KEY) ?? "[]");
     setInWishlist(stored.includes(tile.id));
   }, [tile.id]);
 
@@ -32,8 +26,8 @@ export default function TileDetailActions({ tile, similarTiles }: TileDetailActi
       toast.error("Please sign in to save tiles to your wishlist.");
       return;
     }
-    const stored = JSON.parse(localStorage.getItem(WISHLIST_KEY) ?? "[]") as string[];
-    let next: string[];
+    const stored = JSON.parse(localStorage.getItem(WISHLIST_KEY) ?? "[]");
+    let next;
     if (stored.includes(tile.id)) {
       next = stored.filter((id) => id !== tile.id);
       setInWishlist(false);

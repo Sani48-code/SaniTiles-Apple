@@ -7,16 +7,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { Tile } from "@/types/tile";
 
-interface TileSwiperProps {
-  tiles: Tile[];
-}
+export default function TileSwiper({ tiles }) {
+  const scrollRef = useRef(null);
 
-export default function TileSwiper({ tiles }: TileSwiperProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  const scroll = (dir: "left" | "right") => {
+  const scroll = (dir) => {
     if (!scrollRef.current) return;
     scrollRef.current.scrollBy({
       left: dir === "right" ? 320 : -320,

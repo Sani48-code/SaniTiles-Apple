@@ -10,7 +10,7 @@ const FILTERS = [
   { label: "Cool", style: "hue-rotate(30deg)" },
 ];
 
-export default function TileImageGallery({ images, title }: { images: string[]; title: string }) {
+export default function TileImageGallery({ images, title }) {
   const [filterIndex, setFilterIndex] = useState(0);
   const src = images[0];
 

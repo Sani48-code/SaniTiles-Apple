@@ -3,13 +3,8 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { Tile } from "@/types/tile";
 
-interface TileCardProps {
-  tile: Tile;
-}
-
-export default function TileCard({ tile }: TileCardProps) {
+export default function TileCard({ tile }) {
   return (
     <div
       className="group flex flex-col rounded-2xl overflow-hidden border border-border/50 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
