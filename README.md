@@ -76,52 +76,11 @@
 "embla-carousel-react": "^8.x.x"
 ```
 
----
 
-## 🔐 Environment Variables
 
-Create a `.env.local` file in the root directory:
 
-```env
-MONGODB_URI=your_mongodb_connection_string
-BETTER_AUTH_SECRET=your_32_character_secret
-NEXT_PUBLIC_BETTER_AUTH_URL=http://localhost:3000
-GOOGLE_CLIENT_ID=your_google_oauth_client_id
-GOOGLE_CLIENT_SECRET=your_google_oauth_client_secret
-```
 
----
 
-## 🚀 Run Locally
-
-**1. Clone the repository**
-```bash
-git clone https://github.com/Sani48-code/SaniTiles-Apple.git
-cd SaniTiles-Apple
-```
-
-**2. Install dependencies**
-```bash
-npm install
-```
-
-**3. Set up environment variables**
-```bash
-cp .env.example .env.local
-# Fill in your actual values
-```
-
-**4. Run the development server**
-```bash
-npm run dev
-```
-
-**5. Open in browser**
-```
-http://localhost:3000
-```
-
----
 
 
 ## 👨‍💻 Author
