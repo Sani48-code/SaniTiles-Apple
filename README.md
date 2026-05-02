@@ -3,9 +3,7 @@
 
 > A premium tile gallery web application where users can explore, search, and discover curated ceramic, porcelain, marble, and stone tiles.
 
-![SaniTiles Banner](https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&h=400&fit=crop)
 
----
 
 ## 🌐 Live URL
 
